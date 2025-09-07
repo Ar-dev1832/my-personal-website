@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อนาคตของมนุษยชาติ - จักรวาลแห่งความหวัง</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans Thai', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+        }
+        
+        .space-bg {
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #16213e 30%, #0f0f23 70%, #000000 100%);
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite alternate;
+        }
+        
+        .star.small { width: 1px; height: 1px; }
+        .star.medium { width: 2px; height: 2px; }
+        .star.large { width: 3px; height: 3px; }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        .nebula {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(30, 144, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 20, 147, 0.05) 0%, transparent 50%);
+            animation: nebulaShift 20s ease-in-out infinite;
+        }
+        
+        @keyframes nebulaShift {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.1); }
+        }
+        
+        .shooting-star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(45deg, #fff, #00f);
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff, 0 0 20px #00f;
+            animation: shootingStar 3s linear infinite;
+            z-index: 3;
+        }
+        
+        @keyframes shootingStar {
+            0% {
+                transform: translateX(-100px) translateY(100px);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateX(100vw) translateY(-100px);
+                opacity: 0;
+            }
+        }
+        
+        .planet-system {
+            position: relative;
+            display: inline-block;
+            width: 200px;
+            height: 200px;
+        }
+        
+        .planet-orbit {
+            position: absolute;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: orbit 20s linear infinite;
+        }
+        
+        .planet-orbit.orbit1 {
+            width: 120px;
+            height: 120px;
+            top: 40px;
+            left: 40px;
+        }
+        
+        .planet-orbit.orbit2 {
+            width: 160px;
+            height: 160px;
+            top: 20px;
+            left: 20px;
+            animation-duration: 30s;
+        }
+        
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+        
+        .earth {
+            width: 80px;
+            height: 80px;
+            top: 60px;
+            left: 60px;
+            background: radial-gradient(circle at 30% 30%, #87CEEB, #4A90E2);
+            animation: rotate 15s linear infinite, earthGlow 4s ease-in-out infinite;
+            position: relative;
+        }
+        
+        .earth::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(135,206,235,0.3) 0%, transparent 70%);
+            animation: atmosphereGlow 3s ease-in-out infinite;
+        }
+        
+        .mars {
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #ff6b35, #cc4125);
+            top: 0;
+            left: 54px;
+        }
+        
+        .jupiter {
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle, #ffa500, #ff8c00);
+            top: 0;
+            left: 72px;
+        }
+        
+        @keyframes orbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes earthGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(135,206,235,0.5); }
+            50% { box-shadow: 0 0 40px rgba(135,206,235,0.8); }
+        }
+        
+        @keyframes atmosphereGlow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+        
+        .hologram-card {
+            background: linear-gradient(135deg, 
+                rgba(0,255,255,0.1) 0%, 
+                rgba(255,0,255,0.1) 25%, 
+                rgba(255,255,0,0.1) 50%, 
+                rgba(0,255,0,0.1) 75%, 
+                rgba(0,255,255,0.1) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .hologram-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.8s;
+        }
+        
+        .hologram-card:hover::before {
+            left: 100%;
+        }
+        
+        .hologram-card:hover {
+            transform: translateY(-20px) rotateX(15deg) rotateY(5deg);
+            box-shadow: 
+                0 30px 60px rgba(0,255,255,0.3),
+                0 0 50px rgba(255,0,255,0.2),
+                inset 0 0 50px rgba(255,255,255,0.1);
+        }
+        
+        .cyber-button {
+            background: linear-gradient(45deg, #00f5ff, #ff00ff, #ffff00, #00ff00);
+            background-size: 400% 400%;
+            animation: cyberpulse 3s ease-in-out infinite;
+            border: 2px solid rgba(255,255,255,0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .cyber-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cyber-button:hover::before {
+            left: 100%;
+        }
+        
+        .cyber-button:hover {
+            transform: scale(1.05) translateZ(10px);
+            box-shadow: 
+                0 0 30px rgba(0,255,255,0.6),
+                0 0 60px rgba(255,0,255,0.4),
+                0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        @keyframes cyberpulse {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .space-text {
+            text-shadow: 
+                0 0 10px rgba(255,255,255,0.8),
+                0 0 20px rgba(0,255,255,0.6),
+                0 0 30px rgba(255,0,255,0.4);
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes textGlow {
+            0% { 
+                text-shadow: 
+                    0 0 10px rgba(255,255,255,0.8),
+                    0 0 20px rgba(0,255,255,0.6),
+                    0 0 30px rgba(255,0,255,0.4);
+            }
+            100% { 
+                text-shadow: 
+                    0 0 20px rgba(255,255,255,1),
+                    0 0 30px rgba(0,255,255,0.8),
+                    0 0 40px rgba(255,0,255,0.6);
+            }
+        }
+        
+        .energy-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 4;
+        }
+        
+        .energy-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, #00ffff, #ff00ff);
+            border-radius: 50%;
+            animation: energyFloat 8s linear infinite;
+            box-shadow: 0 0 10px currentColor;
+        }
+        
+        @keyframes energyFloat {
+            0% {
+                transform: translateY(100vh) translateX(0px) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(50px) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        .spaceship {
+            position: fixed;
+            width: 60px;
+            height: 30px;
+            z-index: 5;
+            animation: spaceshipFly 15s linear infinite;
+        }
+        
+        @keyframes spaceshipFly {
+            0% {
+                left: -100px;
+                top: 20%;
+                transform: rotate(15deg);
+            }
+            50% {
+                left: 50%;
+                top: 60%;
+                transform: rotate(-10deg);
+            }
+            100% {
+                left: 100vw;
+                top: 80%;
+                transform: rotate(5deg);
+            }
+        }
+        
+        .laser-beam {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, #00ffff, transparent);
+            animation: laserPulse 1s ease-in-out infinite;
+        }
+        
+        @keyframes laserPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .warp-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 6;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255,255,255,0.03) 2px,
+                    rgba(255,255,255,0.03) 4px
+                );
+            animation: warpSpeed 0.1s linear infinite;
+        }
+        
+        @keyframes warpSpeed {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(4px); }
+        }
+        
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .section-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .cosmic-icon {
+            display: inline-block;
+            animation: cosmicFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+        
+        @keyframes cosmicFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body class="space-bg">
+    <!-- Space Background Effects -->
+    <div class="stars" id="stars"></div>
+    <div class="nebula"></div>
+    <div class="warp-effect"></div>
+    
+    <!-- Energy Particles -->
+    <div class="energy-particles" id="energyParticles"></div>
+    
+    <!-- Shooting Stars -->
+    <div class="shooting-star" style="top: 20%; animation-delay: 0s;"></div>
+    <div class="shooting-star" style="top: 60%; animation-delay: 5s;"></div>
+    <div class="shooting-star" style="top: 80%; animation-delay: 10s;"></div>
+    
+    <!-- Spaceship -->
+    <div class="spaceship">
+        <svg viewBox="0 0 60 30" fill="none">
+            <path d="M5 15 L50 5 L55 15 L50 25 Z" fill="url(#spaceshipGradient)" stroke="#00ffff" stroke-width="1"/>
+            <circle cx="15" cy="15" r="3" fill="#ff00ff"/>
+            <circle cx="25" cy="15" r="2" fill="#ffff00"/>
+            <defs>
+                <linearGradient id="spaceshipGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#4A90E2"/>
+                    <stop offset="100%" style="stop-color:#00ffff"/>
+                </linearGradient>
+            </defs>
+        </svg>
+        <div class="laser-beam" style="left: 5px; top: 30px;"></div>
+        <div class="laser-beam" style="left: 15px; top: 30px; animation-delay: 0.3s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="text-white py-8 relative z-10">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-6">
+                <div class="planet-system mx-auto">
+                    <div class="planet-orbit orbit1">
+                        <div class="planet mars"></div>
+                    </div>
+                    <div class="planet-orbit orbit2">
+                        <div class="planet jupiter"></div>
+                    </div>
+                    <div class="planet earth">
+                        <svg class="absolute inset-2" viewBox="0 0 60 60" fill="none">
+                            <path d="M15 20 Q25 15 35 20 T55 25 Q50 35 45 45 Q35 50 25 45 Q15 40 10 30 Z" fill="#22C55E" opacity="0.8"/>
+                            <path d="M20 35 Q30 30 40 35 T60 40 Q55 50 50 55 Q40 60 30 55 Q20 50 15 40 Z" fill="#16A34A" opacity="0.6"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 space-text" style="font-family: 'Orbitron', sans-serif;">
+                อนาคตของมนุษยชาติ
+            </h1>
+            <p class="text-xl md:text-2xl mb-2 space-text" style="font-family: 'Orbitron', sans-serif;">
+                GALACTIC UNITY PROJECT
+            </p>
+            <p class="text-lg opacity-90">จักรวาลแห่งความหวัง • สันติภาพข้ามดาราจักร</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 pb-12 relative z-10">
+        <!-- Vision Section -->
+        <section class="mb-16 section-reveal">
+            <div class="hologram-card rounded-3xl p-8 md:p-12 text-white">
+                <h2 class="text-4xl font-bold mb-6 text-center space-text" style="font-family: 'Orbitron', sans-serif;">
+                    วิสัยทัศน์แห่งจักรวาล
+                </h2>
+                <p class="text-lg leading-relaxed text-center max-w-4xl mx-auto">
+                    ในยุคแห่งการเดินทางข้ามดาราจักร มนุษยชาติจะรวมเป็นหนึ่งเดียวกันในจักรวาลอันกว้างใหญ่ 
+                    เราจะสำรวจดวงดาวใหม่ พบเจอสิ่งมีชีวิตจากดาวดวงอื่น และสร้างอารยธรรมแห่งสันติภาพ
+                    ที่ครอบคลุมทั่วทั้งกาแล็กซี่
+                </p>
+            </div>
+        </section>
+
+        <!-- Unity Pillars -->
+        <section class="mb-16 section-reveal">
+            <h2 class="text-4xl font-bold text-white text-center mb-12 space-text" style="font-family: 'Orbitron', sans-serif;">
+                เสาหลักแห่งอารยธรรมจักรวาล
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="hologram-card rounded-2xl p-8 text-white">
+                    <div class="text-6xl mb-4 cosmic-icon">🛸</div>
+                    <h3 class="text-2xl font-bold mb-4 space-text">การสำรวจอวกาศ</h3>
+                    <p class="leading-relaxed">
+                        การเดินทางไปยังดาวเคราะห์ใหม่ การค้นหาสิ่งมีชีวิตในจักรวาล 
+                        และการสร้างฐานอวกาศเพื่อความอยู่รอดของมนุษยชาติ
+                    </p>
+                </div>
+                
+                <div class="hologram-card rounded-2xl p-8 text-white">
+                    <div class="text-6xl mb-4 cosmic-icon">🌌</div>
+                    <h3 class="text-2xl font-bold mb-4 space-text">เทคโนโลยีควอนตัม</h3>
+                    <p class="leading-relaxed">
+                        การใช้พลังงานจากดาวฤกษ์ การเดินทางเร็วกว่าแสง 
+                        และการสื่อสารข้ามมิติเพื่อเชื่อมโยงอารยธรรมทั่วจักรวาล
+                    </p>
+                </div>
+                
+                <div class="hologram-card rounded-2xl p-8 text-white">
+                    <div class="text-6xl mb-4 cosmic-icon">👽</div>
+                    <h3 class="text-2xl font-bold mb-4 space-text">สันติภาพข้ามดาว</h3>
+                    <p class="leading-relaxed">
+                        การสร้างสันติภาพระหว่างสิ่งมีชีวิตจากดาวดวงต่างๆ 
+                        การแลกเปลี่ยนความรู้ และการอยู่ร่วมกันอย่างสมานฉันท์
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galactic Features -->
+        <section class="mb-16">
+            <h2 class="text-4xl font-bold text-white text-center mb-12 space-text" style="font-family: 'Orbitron', sans-serif;">
+                อารยธรรมแห่งจักรวาล
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="hologram-card rounded-2xl p-8 text-white">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <span class="text-3xl mr-3 cosmic-icon">🚀</span>
+                        การเดินทางข้ามดาราจักร
+                    </h3>
+                    <ul class="space-y-3 text-lg">
+                        <li class="flex items-center"><span class="text-cyan-300 mr-2">✦</span>ยานอวกาศเร็วกว่าแสง</li>
+                        <li class="flex items-center"><span class="text-cyan-300 mr-2">✦</span>สถานีอวกาศขนาดใหญ่</li>
+                        <li class="flex items-center"><span class="text-cyan-300 mr-2">✦</span>เทเลพอร์ตข้ามมิติ</li>
+                        <li class="flex items-center"><span class="text-cyan-300 mr-2">✦</span>การสำรวจหลุมดำ</li>
+                    </ul>
+                </div>
+                
+                <div class="hologram-card rounded-2xl p-8 text-white">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <span class="text-3xl mr-3 cosmic-icon">🪐</span>
+                        โลกใหม่และอาณานิคม
+                    </h3>
+                    <ul class="space-y-3 text-lg">
+                        <li class="flex items-center"><span class="text-purple-300 mr-2">✦</span>เมืองลอยฟ้าบนดาวเสาร์</li>
+                        <li class="flex items-center"><span class="text-purple-300 mr-2">✦</span>ฐานใต้น้ำแข็งบนยูโรปา</li>
+                        <li class="flex items-center"><span class="text-purple-300 mr-2">✦</span>สวนสวรรค์บนดาวอังคาร</li>
+                        <li class="flex items-center"><span class="text-purple-300 mr-2">✦</span>สถานีพลังงานดวงอาทิตย์</li>
+                    </ul>
+                </div>
+                
+                <div class="hologram-card rounded-2xl p-8 text-white">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <span class="text-3xl mr-3 cosmic-icon">🤖</span>
+                        AI และไซบอร์ก
+                    </h3>
+                    <ul class="space-y-3 text-lg">
+                        <li class="flex items-center"><span class="text-yellow-300 mr-2">✦</span>AI ที่ช่วยสำรวจจักรวาล</li>
+                        <li class="flex items-center"><span class="text-yellow-300 mr-2">✦</span>ไซบอร์กเพื่อการอยู่รอด</li>
+                        <li class="flex items-center"><span class="text-yellow-300 mr-2">✦</span>หุ่นยนต์สำรวจดาวเคราะห์</li>
+                        <li class="flex items-center"><span class="text-yellow-300 mr-2">✦</span>จิตสำนึกดิจิทัล</li>
+                    </ul>
+                </div>
+                
+                <div class="hologram-card rounded-2xl p-8 text-white">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <span class="text-3xl mr-3 cosmic-icon">🌟</span>
+                        พลังงานจักรวาล
+                    </h3>
+                    <ul class="space-y-3 text-lg">
+                        <li class="flex items-center"><span class="text-green-300 mr-2">✦</span>เก็บเกี่ยวพลังงานดาวฤกษ์</li>
+                        <li class="flex items-center"><span class="text-green-300 mr-2">✦</span>เครื่องปฏิกรณ์ฟิวชั่น</li>
+                        <li class="flex items-center"><span class="text-green-300 mr-2">✦</span>พลังงานจากหลุมดำ</li>
+                        <li class="flex items-center"><span class="text-green-300 mr-2">✦</span>แบตเตอรี่ควอนตัม</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="text-center">
+            <div class="hologram-card rounded-3xl p-12 text-white">
+                <h2 class="text-4xl font-bold mb-6 space-text" style="font-family: 'Orbitron', sans-serif;">
+                    เข้าร่วมภารกิจจักรวาล
+                </h2>
+                <p class="text-xl mb-8 max-w-3xl mx-auto">
+                    อนาคตของมนุษยชาติอยู่ในดวงดาว เราต้องการนักสำรวจ นักวิทยาศาสตร์ 
+                    และผู้กล้าหาญเพื่อสร้างอารยธรรมใหม่ในจักรวาลอันกว้างใหญ่
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="cyber-button px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-2xl">
+                        <span class="relative z-10 cosmic-icon">🚀 เริ่มภารกิจอวกาศ</span>
+                    </button>
+                    <button class="cyber-button px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-2xl">
+                        <span class="relative z-10 cosmic-icon">🛸 เข้าร่วมกองเรือ</span>
+                    </button>
+                    <button class="cyber-button px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-2xl">
+                        <span class="relative z-10 cosmic-icon">🌌 สำรวจกาแล็กซี่</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-white text-center py-8 mt-16 relative z-10">
+        <div class="container mx-auto px-6">
+            <p class="text-lg mb-2 space-text" style="font-family: 'Orbitron', sans-serif;">
+                🌌 GALACTIC UNITY PROJECT 🌌
+            </p>
+            <p class="opacity-75">ร่วมกันสร้างอารยธรรมแห่งจักรวาลเพื่อสันติภาพนิรันดร์</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create star field
+            function createStars() {
+                const starsContainer = document.getElementById('stars');
+                const starCount = 200;
+                
+                for (let i = 0; i < starCount; i++) {
+                    const star = document.createElement('div');
+                    star.className = `star ${['small', 'medium', 'large'][Math.floor(Math.random() * 3)]}`;
+                    star.style.left = Math.random() * 100 + '%';
+                    star.style.top = Math.random() * 100 + '%';
+                    star.style.animationDelay = Math.random() * 3 + 's';
+                    star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    starsContainer.appendChild(star);
+                }
+            }
+            
+            // Create energy particles
+            function createEnergyParticles() {
+                const particlesContainer = document.getElementById('energyParticles');
+                
+                function createParticle() {
+                    const particle = document.createElement('div');
+                    particle.className = 'energy-particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 8 + 's';
+                    particle.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                    
+                    const colors = ['#00ffff', '#ff00ff', '#ffff00', '#00ff00'];
+                    particle.style.background = `radial-gradient(circle, ${colors[Math.floor(Math.random() * colors.length)]}, transparent)`;
+                    
+                    particlesContainer.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 13000);
+                }
+                
+                // Create initial particles
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(createParticle, i * 200);
+                }
+                
+                // Continue creating particles
+                setInterval(createParticle, 500);
+            }
+            
+            // Initialize effects
+            createStars();
+            createEnergyParticles();
+            
+            // Scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.section-reveal').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Enhanced button interactions
+            document.querySelectorAll('.cyber-button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Create energy burst effect
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    for (let i = 0; i < 8; i++) {
+                        const burst = document.createElement('div');
+                        burst.style.position = 'absolute';
+                        burst.style.left = x + 'px';
+                        burst.style.top = y + 'px';
+                        burst.style.width = '4px';
+                        burst.style.height = '4px';
+                        burst.style.background = '#00ffff';
+                        burst.style.borderRadius = '50%';
+                        burst.style.pointerEvents = 'none';
+                        burst.style.animation = `energyBurst 1s ease-out forwards`;
+                        burst.style.transform = `rotate(${i * 45}deg)`;
+                        
+                        this.appendChild(burst);
+                        
+                        setTimeout(() => burst.remove(), 1000);
+                    }
+                    
+                    // Screen shake effect
+                    document.body.style.animation = 'screenShake 0.5s ease-in-out';
+                    setTimeout(() => {
+                        document.body.style.animation = '';
+                    }, 500);
+                });
+            });
+            
+            // Mouse trail effect with cosmic particles
+            document.addEventListener('mousemove', function(e) {
+                if (Math.random() < 0.1) {
+                    const trail = document.createElement('div');
+                    trail.style.position = 'fixed';
+                    trail.style.left = e.clientX + 'px';
+                    trail.style.top = e.clientY + 'px';
+                    trail.style.width = '6px';
+                    trail.style.height = '6px';
+                    trail.style.background = 'radial-gradient(circle, #00ffff, transparent)';
+                    trail.style.borderRadius = '50%';
+                    trail.style.pointerEvents = 'none';
+                    trail.style.zIndex = '9999';
+                    trail.style.animation = 'cosmicTrail 2s ease-out forwards';
+                    document.body.appendChild(trail);
+                    
+                    setTimeout(() => trail.remove(), 2000);
+                }
+            });
+            
+            // Parallax effect for cosmic elements
+            document.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const nebula = document.querySelector('.nebula');
+                const planets = document.querySelectorAll('.planet-orbit');
+                
+                nebula.style.transform = `translateY(${scrolled * 0.3}px)`;
+                
+                planets.forEach((planet, index) => {
+                    const speed = 0.2 + (index * 0.1);
+                    planet.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
+                });
+            });
+        });
+
+        // Add cosmic animations
+        const cosmicStyle = document.createElement('style');
+        cosmicStyle.textContent = `
+            @keyframes energyBurst {
+                0% {
+                    transform: translateX(0) translateY(0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateX(50px) translateY(0) scale(0);
+                    opacity: 0;
+                }
+            }
+            
+            @keyframes screenShake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-2px); }
+                75% { transform: translateX(2px); }
+            }
+            
+            @keyframes cosmicTrail {
+                0% {
+                    opacity: 1;
+                    transform: scale(1);
+                    box-shadow: 0 0 20px #00ffff;
+                }
+                100% {
+                    opacity: 0;
+                    transform: scale(3);
+                    box-shadow: 0 0 50px transparent;
+                }
+            }
+        `;
+        document.head.appendChild(cosmicStyle);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97b69d0773907995',t:'MTc1NzI1MjM3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
